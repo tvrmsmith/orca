@@ -36,6 +36,26 @@ export const getTerminalShortcutPolicySearchEntry = createLocalizedCatalog(
   })
 )
 
+export const getShortcutClickHintSearchEntry = createLocalizedCatalog(
+  (): SettingsSearchEntry => ({
+    title: translate('keybindings.shortcutClickHint.settingTitle', 'Shortcut hints on click'),
+    description: translate(
+      'keybindings.shortcutClickHint.settingDescription',
+      'When you click a control that has a keyboard shortcut, show a notice naming the shortcut.'
+    ),
+    keywords: [
+      ...translateSearchKeyword('keybindings.shortcutClickHint.keywordShortcut', 'shortcut'),
+      ...translateSearchKeyword('keybindings.shortcutClickHint.keywordHint', 'hint'),
+      ...translateSearchKeyword('keybindings.shortcutClickHint.keywordLearn', 'learn'),
+      ...translateSearchKeyword('keybindings.shortcutClickHint.keywordMouse', 'mouse'),
+      ...translateSearchKeyword(
+        'keybindings.shortcutClickHint.keywordKeyPromoter',
+        'key promoter'
+      )
+    ]
+  })
+)
+
 const getShortcutDefinitionSearchEntries = createLocalizedCatalog(() =>
   KEYBINDING_DEFINITIONS.map(localizeKeybindingDefinition).map((item) => ({
     actionId: item.id,
@@ -70,6 +90,7 @@ export function getShortcutsPaneSearchEntries(options?: {
           (includeFloatingWorkspace || !isFloatingWorkspaceKeybindingActionId(actionId))
       )
       .map(({ searchEntry }) => searchEntry),
-    getTerminalShortcutPolicySearchEntry()
+    getTerminalShortcutPolicySearchEntry(),
+    getShortcutClickHintSearchEntry()
   ]
 }

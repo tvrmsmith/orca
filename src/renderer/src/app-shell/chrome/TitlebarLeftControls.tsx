@@ -17,6 +17,7 @@ import {
   canGoForwardWorktreeHistory
 } from '@/store/slices/ui/workspace-navigation-history'
 import { useShortcutLabel } from '../../lib/keyboard/useShortcutLabel'
+import { shortcutClickHintProps } from '../../lib/keyboard/shortcut-click-hint-target'
 import { useAppStore } from '../../store/index'
 import { showWorkspaceListThen } from '../../components/app-rail/app-rail-navigation'
 import { selectAppRailVisible } from '../../components/app-rail/app-rail-layout'
@@ -201,6 +202,7 @@ export function TitlebarLeftControls({ layout }: { layout: AppChromeLayout }): R
                   }
                 }}
                 {...keepPaneFocusPressProps}
+                {...shortcutClickHintProps('sidebar.left.toggle')}
                 aria-label={t('auto.App.e4b9e7dff7', 'Toggle sidebar')}
               >
                 <SidebarToggleIcon side="left" size={16} />
@@ -225,6 +227,7 @@ export function TitlebarLeftControls({ layout }: { layout: AppChromeLayout }): R
                 onClick={() => useAppStore.getState().goBackWorktree()}
                 disabled={!canGoBackWorktree}
                 ref={backButtonRef}
+                {...shortcutClickHintProps('worktree.history.back')}
                 aria-label={t('auto.App.064bd07810', 'Go back')}
               >
                 <ArrowLeft size={12} />
@@ -243,6 +246,7 @@ export function TitlebarLeftControls({ layout }: { layout: AppChromeLayout }): R
                 onClick={() => useAppStore.getState().goForwardWorktree()}
                 disabled={!canGoForwardWorktree}
                 ref={forwardButtonRef}
+                {...shortcutClickHintProps('worktree.history.forward')}
                 aria-label={t('auto.App.cf9099fe98', 'Go forward')}
               >
                 <ArrowRight size={12} />

@@ -27387,6 +27387,18 @@
     "searchKeyword": {
       "worktreePaletteFormerTitle": "Switch worktree",
       "quickCommandsMenuFormerTitle": "Toggle Quick Commands menu"
+    },
+    "shortcutClickHint": {
+      "title": "Next time, press {{shortcut}}",
+      "descriptionRepeated": "{{action}} · clicked {{count}} times",
+      "turnOff": "Turn off",
+      "settingTitle": "Shortcut hints on click",
+      "settingDescription": "When you click a control that has a keyboard shortcut, show a notice naming the shortcut.",
+      "keywordShortcut": "shortcut",
+      "keywordHint": "hint",
+      "keywordLearn": "learn",
+      "keywordMouse": "mouse",
+      "keywordKeyPromoter": "key promoter"
     }
   },
   "gpuFallback": {

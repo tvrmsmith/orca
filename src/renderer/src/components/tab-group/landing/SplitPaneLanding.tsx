@@ -5,6 +5,8 @@ import { FilePlus, Globe, Smartphone, TerminalSquare } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useAppStore } from '../../../store/index'
 import { useOptionalShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
+import { shortcutClickHintProps } from '@/lib/keyboard/shortcut-click-hint-target'
+import type { KeybindingActionId } from '../../../../../shared/keybindings/types'
 import { useTranslate } from '@/i18n/use-translate'
 import {
   ensureClientCreationActionAllowed,
@@ -114,6 +116,7 @@ export function SplitPaneLanding({
       icon: TerminalSquare,
       label: t('components.tabGroup.splitPaneLanding.terminal', 'Terminal'),
       shortcut: terminalShortcut,
+      shortcutActionId: 'tab.newTerminal',
       onSelect: openTerminal
     },
     browserEnabled
@@ -122,6 +125,7 @@ export function SplitPaneLanding({
           icon: Globe,
           label: t('components.tabGroup.splitPaneLanding.browser', 'Browser'),
           shortcut: browserShortcut,
+          shortcutActionId: 'tab.newBrowser',
           onSelect: openBrowser
         }
       : null,
@@ -130,6 +134,7 @@ export function SplitPaneLanding({
       icon: FilePlus,
       label: t('components.tabGroup.splitPaneLanding.markdown', 'Markdown'),
       shortcut: markdownShortcut,
+      shortcutActionId: 'tab.newMarkdown',
       onSelect: openMarkdown
     },
     emulatorEnabled
@@ -138,6 +143,7 @@ export function SplitPaneLanding({
           icon: Smartphone,
           label: t('components.tabGroup.splitPaneLanding.mobileEmulator', 'Mobile emulator'),
           shortcut: emulatorShortcut,
+          shortcutActionId: 'tab.newSimulator',
           onSelect: openEmulator
         }
       : null
@@ -271,6 +277,7 @@ export function SplitPaneLanding({
                       value={action.id}
                       selection="palette"
                       onSelect={action.onSelect}
+                      {...shortcutClickHintProps(action.shortcutActionId)}
                     >
                       <action.icon className="text-muted-foreground" />
                       <span className="min-w-0 flex-1 truncate">{action.label}</span>
@@ -312,6 +319,7 @@ type LandingAction = {
   icon: LucideIcon
   label: string
   shortcut: string | null
+  shortcutActionId: KeybindingActionId
   onSelect: () => void
 }
 

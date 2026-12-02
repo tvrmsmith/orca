@@ -14,6 +14,7 @@ import { WorktreeOpenInMenuItems } from '@/components/sidebar/workspace-actions/
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { useOptionalShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
+import { shortcutClickHintProps } from '@/lib/keyboard/shortcut-click-hint-target'
 import { cn } from '@/lib/class-names'
 
 type FileExplorerToolbarProps = {
@@ -167,7 +168,11 @@ export function FileExplorerToolbar({
           </TooltipContent>
         </Tooltip>
         <DropdownMenuContent align="end" className="min-w-[12rem]">
-          <DropdownMenuCheckboxItem checked={showDotfiles} onCheckedChange={onToggleDotfiles}>
+          <DropdownMenuCheckboxItem
+            checked={showDotfiles}
+            onCheckedChange={onToggleDotfiles}
+            {...shortcutClickHintProps('fileExplorer.toggleDotfiles')}
+          >
             {t('auto.components.right.sidebar.FileExplorerToolbar.78f133232c', 'Show Dotfiles')}
             {toggleDotfilesShortcut ? (
               <DropdownMenuShortcut>{toggleDotfilesShortcut}</DropdownMenuShortcut>

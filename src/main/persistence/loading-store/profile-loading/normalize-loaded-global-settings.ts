@@ -191,6 +191,7 @@ export function normalizeLoadedGlobalSettings(
     terminalShortcutPolicy: normalizeTerminalShortcutPolicy(
       parsed.settings?.terminalShortcutPolicy
     ),
+    shortcutClickHints: parsed.settings?.shortcutClickHints === true,
     disabledTuiAgents: migratedDisabledTuiAgents,
     ...migratedAgentYoloDefaults,
     ...migratedAgentPermission,
